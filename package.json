@@ -1,0 +1,23 @@
+{
+    "name": "vibeplay",
+    "version": "1.0.0",
+    "description": "VIBE//PLAY premium dynamic music player",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js"
+    },
+    "keywords": [
+        "music-player",
+        "express",
+        "html",
+        "css",
+        "javascript"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "express": "^4.21.2",
+        "music-metadata": "^10.6.2"
+    }
+}

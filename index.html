@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIBE//PLAY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="loader" class="loader" role="status" aria-live="polite">
+        <div class="loaderOrb"></div>
+        <p>Loading VIBE//PLAY</p>
+    </div>
+
+    <div class="bgBlob bgBlobOne" aria-hidden="true"></div>
+    <div class="bgBlob bgBlobTwo" aria-hidden="true"></div>
+
+    <div class="appLayout">
+        <aside class="sidebar glass">
+            <div class="brand">
+                <div class="brandIcon"><i class="fa-solid fa-wave-square"></i></div>
+                <div>
+                    <h1>VIBE//<span>PLAY</span></h1>
+                    <p>Your Vibes. Your Playlist.</p>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="navMenu">
+                    <li class="active"><i class="fa-solid fa-house"></i><span>Home</span></li>
+                    <li><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></li>
+                    <li><i class="fa-solid fa-book"></i><span>Your Library</span></li>
+                    <li><i class="fa-solid fa-music"></i><span>My Vibes</span></li>
+                    <li><i class="fa-solid fa-heart-circle-check"></i><span>Comfort Zone</span></li>
+                    <li><i class="fa-solid fa-clock-rotate-left"></i><span>Recently Played</span></li>
+                    <li><i class="fa-solid fa-heart"></i><span>Liked Songs</span></li>
+                    <li><i class="fa-solid fa-list"></i><span>Playlists</span></li>
+                </ul>
+            </nav>
+
+            <div class="sidebarPlaylists">
+                <div class="sectionRow">
+                    <h3>Playlists</h3>
+                    <button type="button" class="iconGhost" aria-label="Create playlist"><i
+                            class="fa-solid fa-plus"></i></button>
+                </div>
+                <ul id="playlistMini" class="playlistMini"></ul>
+            </div>
+
+            <button type="button" class="createPlaylistBtn">
+                <span>Create Playlist</span>
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </aside>
+
+        <main class="mainContent">
+            <header class="hero">
+                <p class="greeting">Hey Monisha 👋</p>
+                <h2>What&apos;s the vibe today?</h2>
+                <label for="searchInput" class="searchWrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="searchInput" type="text" placeholder="Search songs or playlists..." autocomplete="off">
+                </label>
+            </header>
+
+            <section class="playlistStrip" id="playlistStrip" aria-label="Playlist categories"></section>
+
+            <section class="songsPanel glass">
+                <div class="sectionRow">
+                    <div>
+                        <h3>All Songs</h3>
+                        <p id="resultSummary">Loading library...</p>
+                    </div>
+                </div>
+
+                <div id="songList" class="songList" aria-live="polite"></div>
+            </section>
+
+            <section class="recentPanel glass">
+                <div class="sectionRow">
+                    <h3>Recently Played</h3>
+                </div>
+                <div id="recentList" class="recentList"></div>
+            </section>
+        </main>
+
+        <section id="playerPanel" class="playerPanel glass">
+            <article class="nowPlayingCard">
+                <div class="coverWrap">
+                    <img id="playerCover" src="images/offcampus.jpg" alt="Current song cover">
+                </div>
+
+                <div class="trackMeta">
+                    <h4 id="playerTitle">Select a song</h4>
+                    <p id="playerPlaylist">Artist • 00:00</p>
+                </div>
+
+                <div id="equalizer" class="equalizer" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </article>
+
+            <div class="progressBlock">
+                <input id="progress" type="range" min="0" max="100" value="0" aria-label="Song progress">
+                <div class="timeRow">
+                    <span id="currentTime">00:00</span>
+                    <span id="totalTime">00:00</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="shuffleBtn" type="button" aria-label="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button id="prevBtn" type="button" aria-label="Previous"><i
+                        class="fa-solid fa-backward-step"></i></button>
+                <button id="playBtn" type="button" class="playMain" aria-label="Play/Pause"><i
+                        class="fa-solid fa-play"></i></button>
+                <button id="nextBtn" type="button" aria-label="Next"><i class="fa-solid fa-forward-step"></i></button>
+                <button id="repeatBtn" type="button" aria-label="Repeat"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+
+            <div class="auxControls">
+                <button id="favoriteBtn" type="button" class="iconGhost" aria-label="Favorite current song"><i
+                        class="fa-regular fa-heart"></i></button>
+                <button id="queueBtn" type="button" class="iconGhost" aria-label="Toggle queue"><i
+                        class="fa-solid fa-list-ul"></i></button>
+                <button id="muteBtn" type="button" class="iconGhost" aria-label="Mute"><i
+                        class="fa-solid fa-volume-high"></i></button>
+                <label class="volumeWrap" for="volumeRange">
+                    <input id="volumeRange" type="range" min="0" max="100" value="80" aria-label="Volume">
+                </label>
+            </div>
+
+            <section class="lyricsPanel glassSoft">
+                <div class="sectionRow">
+                    <h3>Lyrics</h3>
+                </div>
+                <div id="lyricsContent" class="lyricsContent">
+                    <p class="lyricsFallback">Lyrics not available.</p>
+                </div>
+            </section>
+
+            <section id="queuePanel" class="queuePanel glassSoft" hidden>
+                <div class="sectionRow">
+                    <h3>Queue</h3>
+                    <button id="clearQueueBtn" type="button" class="iconGhost" aria-label="Clear queue">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div id="queueList" class="queueList"></div>
+            </section>
+        </section>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+    <script src="script.js"></script>
+</body>
+
+</html>
